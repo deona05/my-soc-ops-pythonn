@@ -6,14 +6,17 @@ tools: ['execute/runTask', 'execute/runInTerminal', 'read', 'search', 'todo']
 
 Your goal is to successfully build and run the workspace as local development environment.
 
-## Checklist
-- [ ] Required dependencies (Python 3.13+, uv) installed and verified
-- [ ] Dependencies synced (`uv sync`)
-- [ ] Tests passing (`uv run pytest`)
-- [ ] Dev server running (`uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 8000`)
-- [ ] Site opened in external browser (use `$BROWSER` or instruct the user to open http://localhost:8000)
-- [ ] Short engaging welcome tour for the workspace
+## Mandatory Development Checklist
+- [ ] Lint code (`uv run ruff check .`)
+- [ ] Build project (if applicable)
+- [ ] Run tests (`uv run pytest`)
+
+## Setup Checklist
+- [ ] Dependencies installed (Python 3.13+, uv)
+- [ ] Sync deps (`uv sync`)
+- [ ] Start server (`uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 8000`)
+- [ ] Open site (`$BROWSER http://localhost:8000`)
+- [ ] Welcome tour
 
 ## Important
-- Do NOT use VS Code Simple Browser to preview the site. HTMX requires a full browser to function correctly.
-- Use `"$BROWSER" http://localhost:8000` in the terminal to open the site in the user's default browser.
+- Avoid VS Code Simple Browser; use external browser for HTMX.
